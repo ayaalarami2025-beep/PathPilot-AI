@@ -119,6 +119,46 @@ Codex helped improve development speed by assisting with:
 - Feature implementation
 
 ---
+## Demo
+
+A complete demonstration of PathPilot AI showing:
+- User authentication
+- AI career analysis
+- Skill gap detection
+- Personalized learning roadmap
+- AI career assistant
+
+
+## AI Integration
+
+PathPilot AI uses GPT-based intelligence to:
+
+- Analyze user profiles
+- Recommend suitable careers
+- Generate learning plans
+- Provide personalized career guidance
+
+
+## OpenAI Codex Usage
+
+OpenAI Codex was used throughout development to:
+
+- Accelerate React component development
+- Debug application issues
+- Improve code structure
+- Implement AI-powered features faster
+- Refine the overall user experience
+
+
+## Future Vision
+
+PathPilot AI aims to become a complete AI career companion by adding:
+
+- AI resume analysis
+- Job market matching
+- Interview simulation
+- Portfolio evaluation
+- Real-time career insights
 
 #  Installation
 
