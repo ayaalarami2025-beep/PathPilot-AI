@@ -1,0 +1,161 @@
+mutation CreateStudent @auth(level: USER) {
+  student_insert(data: {
+    id_expr: "auth.uid",
+    username: "new_student",
+    email: "student@example.com",
+    currentYear: 1
+  })
+}
+
+mutation UpdateStudent @auth(level: USER) {
+  student_update(key: {id_expr: "auth.uid"}, data: {bio: "Updated bio"})
+}
+
+mutation DeleteStudent @auth(level: USER) {
+  student_delete(key: {id_expr: "auth.uid"})
+}
+
+query GetStudent @auth(level: USER) {
+  student(key: {id_expr: "auth.uid"}) {
+    username
+    email
+    currentYear
+    bio
+  }
+}
+
+query ListStudents @auth(level: PUBLIC, insecureReason: "Listing public student profile summaries for directory purposes.") {
+  students {
+    username
+    currentYear
+  }
+}
+
+mutation CreatePath @auth(level: USER) {
+  path_insert(data: {title: "Web Development", description: "Learn React and Node", difficultyLevel: "Beginner"})
+}
+
+mutation UpdatePath @auth(level: USER) {
+  path_update(key: {id: "550e8400-e29b-41d4-a716-446655440000"}, data: {difficultyLevel: "Intermediate"})
+}
+
+mutation DeletePath @auth(level: USER) {
+  path_delete(key: {id: "550e8400-e29b-41d4-a716-446655440000"})
+}
+
+query GetPath @auth(level: PUBLIC, insecureReason: "Paths are educational resources available to the public.") {
+  path(key: {id: "550e8400-e29b-41d4-a716-446655440000"}) {
+    title
+    description
+  }
+}
+
+query ListPaths @auth(level: PUBLIC, insecureReason: "Paths are educational resources available to the public.") {
+  paths {
+    title
+    difficultyLevel
+  }
+}
+
+mutation CreateSkill @auth(level: USER) {
+  skill_insert(data: {name: "React", category: "Frontend", path: {id: "550e8400-e29b-41d4-a716-446655440000"}})
+}
+
+mutation UpdateSkill @auth(level: USER) {
+  skill_update(key: {id: "550e8400-e29b-41d4-a716-446655440001"}, data: {category: "Library"})
+}
+
+mutation DeleteSkill @auth(level: USER) {
+  skill_delete(key: {id: "550e8400-e29b-41d4-a716-446655440001"})
+}
+
+query GetSkill @auth(level: PUBLIC, insecureReason: "Skills are associated with public paths.") {
+  skill(key: {id: "550e8400-e29b-41d4-a716-446655440001"}) {
+    name
+    category
+  }
+}
+
+query ListSkills @auth(level: PUBLIC, insecureReason: "Skills are associated with public paths.") {
+  skills {
+    name
+    category
+  }
+}
+
+mutation CreateResource @auth(level: USER) {
+  resource_insert(data: {title: "React Docs", url: "https://react.dev", type: "Documentation", skill: {id: "550e8400-e29b-41d4-a716-446655440001"}})
+}
+
+mutation UpdateResource @auth(level: USER) {
+  resource_update(key: {id: "550e8400-e29b-41d4-a716-446655440002"}, data: {type: "Official Docs"})
+}
+
+mutation DeleteResource @auth(level: USER) {
+  resource_delete(key: {id: "550e8400-e29b-41d4-a716-446655440002"})
+}
+
+query GetResource @auth(level: PUBLIC, insecureReason: "Resources are public learning materials.") {
+  resource(key: {id: "550e8400-e29b-41d4-a716-446655440002"}) {
+    title
+    url
+  }
+}
+
+query ListResources @auth(level: PUBLIC, insecureReason: "Resources are public learning materials.") {
+  resources {
+    title
+    type
+  }
+}
+
+mutation CreateEnrollment @auth(level: USER) {
+  enrollment_insert(data: {student: {id_expr: "auth.uid"}, path: {id: "550e8400-e29b-41d4-a716-446655440000"}, status: "Active"})
+}
+
+mutation UpdateEnrollment @auth(level: USER) {
+  enrollment_update(key: {studentId_expr: "auth.uid", pathId: "550e8400-e29b-41d4-a716-446655440000"}, data: {status: "Completed"})
+}
+
+mutation DeleteEnrollment @auth(level: USER) {
+  enrollment_delete(key: {studentId_expr: "auth.uid", pathId: "550e8400-e29b-41d4-a716-446655440000"})
+}
+
+query GetEnrollment @auth(level: USER) {
+  enrollment(key: {studentId_expr: "auth.uid", pathId: "550e8400-e29b-41d4-a716-446655440000"}) {
+    status
+  }
+}
+
+query ListEnrollments @auth(level: USER) {
+  enrollments(where: {studentId: {eq_expr: "auth.uid"}}) {
+    path { title }
+    status
+  }
+}
+
+mutation CreateMentorPost @auth(level: USER) {
+  mentorPost_insert(data: {content: "Keep coding!", author: {id_expr: "auth.uid"}, path: {id: "550e8400-e29b-41d4-a716-446655440000"}})
+}
+
+mutation UpdateMentorPost @auth(level: USER) {
+  mentorPost_update(key: {id: "550e8400-e29b-41d4-a716-446655440003"}, data: {content: "Keep practicing!"})
+}
+
+mutation DeleteMentorPost @auth(level: USER) {
+  mentorPost_delete(key: {id: "550e8400-e29b-41d4-a716-446655440003"})
+}
+
+query GetMentorPost @auth(level: PUBLIC, insecureReason: "Mentor posts are meant to be read by the public community.") {
+  mentorPost(key: {id: "550e8400-e29b-41d4-a716-446655440003"}) {
+    content
+    author { username }
+  }
+}
+
+query ListMentorPosts @auth(level: PUBLIC, insecureReason: "Mentor posts are meant to be read by the public community.") {
+  mentorPosts {
+    content
+    author { username }
+  }
+}

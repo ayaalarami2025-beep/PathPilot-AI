@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+:root {
+    font-family: Inter, sans-serif;
+}
+
+html,
+body,
+#root {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    background: radial-gradient( circle at top, rgba(99, 102, 241, .25), transparent 40%), #020617;
+    color: white;
+}
+
+* {
+    box-sizing: border-box;
+}

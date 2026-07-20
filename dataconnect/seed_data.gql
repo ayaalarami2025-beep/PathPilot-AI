@@ -1,0 +1,29 @@
+mutation SeedDatabase @transaction {
+  student_insertMany(data: [
+    { username: "alice_w", email: "alice@example.com", currentYear: 1 },
+    { username: "bob_coder", email: "bob@example.com", currentYear: 2 },
+    { username: "charlie_dev", email: "charlie@example.com", currentYear: 3 }
+  ])
+  path_insertMany(data: [
+    { title: "Web Development", description: "Learn React and Node", difficultyLevel: "Beginner" },
+    { title: "Data Science", description: "Python and Machine Learning", difficultyLevel: "Advanced" },
+    { title: "Mobile Dev", description: "Flutter and Firebase", difficultyLevel: "Intermediate" }
+  ])
+  skill_insertMany(data: [
+    { name: "React", category: "Frontend", path: { id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11" } },
+    { name: "Python", category: "Data", path: { id: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22" } },
+    { name: "Dart", category: "Mobile", path: { id: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33" } }
+  ])
+  resource_insertMany(data: [
+    { title: "React Docs", url: "https://react.dev", type: "Documentation", skill: { id: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44" } },
+    { title: "Python Tutorial", url: "https://python.org", type: "Video", skill: { id: "e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a55" } }
+  ])
+  enrollment_insertMany(data: [
+    { student: { id: "f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a66" }, path: { id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11" }, status: "Active" },
+    { student: { id: "10eebc99-9c0b-4ef8-bb6d-6bb9bd380a77" }, path: { id: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22" }, status: "Completed" }
+  ])
+  mentorPost_insertMany(data: [
+    { content: "Welcome to the web path!", author: { id: "f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a66" }, path: { id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11" } },
+    { content: "Data science is fun.", author: { id: "10eebc99-9c0b-4ef8-bb6d-6bb9bd380a77" }, path: { id: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22" } }
+  ])
+}

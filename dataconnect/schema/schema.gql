@@ -1,0 +1,38 @@
+type Student @table {
+  username: String!
+  email: String!
+  currentYear: Int!
+  bio: String
+  linkedInProfile: String
+}
+
+type Path @table {
+  title: String!
+  description: String!
+  difficultyLevel: String!
+}
+
+type Skill @table {
+  name: String!
+  category: String!
+  path: Path!
+}
+
+type Resource @table {
+  title: String!
+  url: String!
+  type: String!
+  skill: Skill!
+}
+
+type Enrollment @table(key: ["student", "path"]) {
+  student: Student!
+  path: Path!
+  status: String!
+}
+
+type MentorPost @table {
+  content: String!
+  author: Student!
+  path: Path!
+}
